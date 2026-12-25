@@ -1,0 +1,15 @@
+# Launchpath roadmap
+
+## Open
+- Communities: browse, create, join, discussion (tables exist)
+- Peer groups: find teammates and study partners, group chat (tables exist)
+- Student network: public member profiles, mentors directory and approval (tables exist)
+- AI career assistant: resume help, skill-gap analysis, roadmap, interview prep, recommendations
+- Notifications page and alerts: new listings for followed companies, closing deadlines (tables exist)
+- Settings page
+- Reporting a listing and the admin report queue (table exists)
+- Extra listing filters: degree, graduation year, skills, experience
+- Hackathon and scholarship sources: needs an official feed or admin entry; none added yet
+- Listings for Google, Microsoft, Amazon, Meta, NVIDIA, Adobe, Apple: no permitted public feed found; they show the official careers link only
+- Profile photo upload
+- Automatic hourly refresh is scheduled against the published address; it starts working once the app is published

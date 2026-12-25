@@ -28,3 +28,15 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Launchpath architecture
+
+- Listings come only from official sources: `src/lib/ingest.server.ts` reads company-published job-board feeds; never add code or seed rows that invent listings, deadlines, pay or links. Why: the product's core promise is verified data.
+- Fields a source does not state stay null and the UI says "not specified". Why: guessing is fabrication.
+- Public pages (listings, companies) load in route loaders through `queryOptions` in `src/lib/opportunities.ts` and read `Route.useLoaderData()`; the app has no SSR query hydration, so do not render loader-fetched data through `useQuery`. Why: avoids hydration mismatches.
+- Signed-in data is read and written from the browser with the Cloud client under row-level security, in queries gated on the session. Server functions are only for work needing the service role (ingestion), and each checks the caller's role itself.
+- Privilege roles (admin, moderator, recruiter, mentor) live in `user_roles`; what kind of student someone is lives on `profiles.student_type` and grants nothing.
+- Hackathons, scholarships and similar are rows in `opportunities` distinguished by `type`, not separate tables. Why: one search, save and tracking path for everything.
+- Filters live in the URL via `exploreSearchSchema`; every listing page shares `Explorer`.
+- Scheduled refresh hits `/api/public/hooks/sync-sources`, which must stay idempotent and limited to re-reading official feeds.
+- The stack is TanStack Start on Lovable Cloud with Lovable Auth; the Vite SPA, Supabase Auth, Python workers and Vercel named in the original brief are not used.
