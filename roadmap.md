@@ -1,6 +1,8 @@
 # Launchpath roadmap
 
 ## Open
+- Legal pages: draft wording pending operator details and owner approval
+- Public contact email and X profile: awaiting owner
 - Communities: browse, create, join, discussion (tables exist)
 - Peer groups: find teammates and study partners, group chat (tables exist)
 - Student network: public member profiles, mentors directory and approval (tables exist)
