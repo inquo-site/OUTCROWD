@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, GraduationCap, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+const CONTACT_EMAIL = "tier2x.india@gmail.com";
+
 export const SOCIAL_LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/suman-kumar-691a3b357" },
   { label: "Instagram", href: "https://www.instagram.com/suman_o.9" },
@@ -23,7 +25,7 @@ export const INFO_PAGES = {
     { title: "Progress, not pressure", text: "Save roles worth considering, track your applications and build a profile that reflects your education and skills. Your path does not need to look like anyone else's." },
   ] },
   contact: { title: "Contact Us", category: "Company", description: "Questions, feedback or an idea for Launchpath? Connect with Suman.", sections: [
-    { title: "Reach out directly", text: "Use Suman Kumar's LinkedIn or Instagram profile below to get in touch. These are personal profiles supplied by the owner, not separate company accounts." },
+    { title: "Reach out directly", text: "Email tier2x.india@gmail.com using the link below to get in touch. You can also contact Suman Kumar on LinkedIn or Instagram; these are personal profiles supplied by the owner, not separate company accounts." },
     { title: "Make your message useful", text: "Tell us what you need help with and include the relevant page link. Never send passwords, sign-in codes, financial information or private application documents through social messages." },
   ] },
   careers: { title: "Careers", category: "Company", description: "Interested in the people building Launchpath, or searching for your next role?", sections: [
@@ -31,7 +33,7 @@ export const INFO_PAGES = {
     { title: "Looking for company opportunities?", text: "The opportunity hub is the place to browse roles from official company sources. Check each listing's requirements and apply on the company's own website." },
   ] },
   advertise: { title: "Advertise With Us", category: "Company", description: "Start a conversation about reaching students, transparently.", sections: [
-    { title: "Advertising enquiries", text: "Contact Suman on LinkedIn with your organization, website, intended audience and campaign idea. Advertising packages, prices, placements and audience metrics are not published here; availability must be agreed directly." },
+    { title: "Advertising enquiries", text: "Email tier2x.india@gmail.com with your organization, website, intended audience and campaign idea. Advertising packages, prices, placements and audience metrics are not published here; availability must be agreed directly." },
     { title: "Trust is not for sale", text: "Any proposed promotion should be clearly identified as advertising. Paying for promotion must not turn an unverified listing into a verified opportunity or imply a company partnership." },
   ] },
   resources: { title: "Resources", category: "Learn & grow", description: "Practical guidance for a more focused student career search.", sections: [
@@ -67,7 +69,7 @@ export const INFO_PAGES = {
   ] },
   "report-issue": { title: "Report an Issue", category: "Resources", description: "Help us spot broken links, incorrect information and problems using Launchpath.", sections: [
     { title: "What to include", text: "Send the Launchpath page URL, the issue you noticed, what you expected and the steps to reproduce it. For an opportunity, include the official source URL and explain which detail differs." },
-    { title: "How to send your report", text: "Contact Suman on LinkedIn or Instagram using the links below. This page does not submit a report automatically, and no response time is promised." },
+    { title: "How to send your report", text: "Email tier2x.india@gmail.com using the link below. You can also contact Suman on LinkedIn or Instagram. The email link opens your email app; you must send the message yourself. No response time is promised." },
     { title: "Keep sensitive information out", text: "Do not include passwords, sign-in codes, identity documents or private application material. Describe security concerns privately rather than posting them publicly." },
   ] },
   terms: { title: "Terms & Conditions", category: "Legal", description: "Draft terms for using Launchpath responsibly.", sections: [
@@ -129,6 +131,9 @@ export function informationHead(key: InfoPageKey) {
 
 function ContactOptions() {
   return <div className="mt-6 flex flex-wrap gap-3">
+    <Button asChild>
+      <a href={`mailto:${CONTACT_EMAIL}`}>Email {CONTACT_EMAIL} <ArrowUpRight className="size-4 shrink-0" /></a>
+    </Button>
     {SOCIAL_LINKS.filter((link) => link.label !== "GitHub").map((link) => <Button asChild variant="secondary" key={link.label}>
       <a href={link.href} target="_blank" rel="noopener noreferrer">Contact Suman on {link.label} <ArrowUpRight className="size-4" /></a>
     </Button>)}
