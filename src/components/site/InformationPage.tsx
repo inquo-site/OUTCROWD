@@ -76,18 +76,20 @@ export const INFO_PAGES = {
     { title: "Service and source information", text: "Launchpath is an opportunity discovery and application organization service. Employers and organizers control their listings, requirements and decisions. Verify details on the official source before acting." },
     { title: "Your responsibilities", text: "Use accurate information, protect your account and respect others' rights. Do not misuse the service, impersonate others or distribute misleading opportunity claims. Saving a listing does not apply for it." },
     { title: "External websites", text: "Official application links and social profiles take you to other websites. Review those websites' own terms before using them." },
-    { title: "Details awaiting approval", text: "The legal operator, contact address, eligibility requirements, governing law, account termination process and limitation-of-liability terms must be approved before these terms are finalized." },
+    { title: "Operator and contact", text: "Launchpath is operated by Suman Kumar. For questions about these terms, email tier2x.india@gmail.com." },
+    { title: "Details awaiting approval", text: "The contact address, eligibility requirements, governing law, account termination process and limitation-of-liability terms must be approved before these terms are finalized." },
   ] },
   privacy: { title: "Privacy Policy", category: "Legal", description: "A draft overview of the information used by Launchpath.", sections: [
     { title: "Information used by the app", text: "Account information supports sign-in. Profile information you enter may include your name, education, skills and portfolio links. Saved opportunities, application stages, dates and notes support your dashboard and tracker." },
     { title: "Profile visibility", text: "The profile editor includes a visibility choice for showing your profile to other members. Avoid putting sensitive personal information in public profile fields." },
     { title: "Service providers and external links", text: "Launchpath uses Lovable Auth for accounts and Lovable Cloud for stored app data. Linked application pages and personal social profiles are outside Launchpath. Provider-specific handling, retention periods and international transfers have not been reviewed for this draft." },
-    { title: "Details awaiting approval", text: "The legal operator, privacy contact, complete data inventory, retention and deletion schedule, user-rights process and applicable privacy requirements must be confirmed before this policy is finalized. No compliance certification is claimed." },
+    { title: "Operator and privacy contact", text: "Launchpath is operated by Suman Kumar. For privacy questions, email tier2x.india@gmail.com. A complete process for access, correction and deletion requests is awaiting approval." },
+    { title: "Details awaiting approval", text: "The complete data inventory, retention and deletion schedule for account and profile data, user-rights process and applicable privacy requirements must be confirmed before this policy is finalized. No compliance certification is claimed." },
   ] },
   cookies: { title: "Cookie Policy", category: "Legal", description: "Draft information about sign-in cookies and browser storage.", sections: [
     { title: "Sign-in and session storage", text: "Launchpath's sign-in integration uses cookies and browser storage to support account sessions. Blocking or clearing them may sign you out or prevent account features from working." },
     { title: "Your browser choices", text: "You can review, block or clear cookies and site storage through your browser settings. This page does not change cookie preferences and is not a consent manager." },
-    { title: "Inventory awaiting review", text: "Exact cookie names, lifetimes, providers and any hosting-level measurement must be audited before this policy is finalized. This draft does not claim that all cookies or tracking are absent, essential or exempt from consent." },
+    { title: "Inventory awaiting review", text: "The full inventory of account cookies and browser storage, including their lifetimes, must be reviewed before this policy is finalized. This draft does not claim that all cookies or tracking are absent, essential or exempt from consent." },
   ] },
   disclaimer: { title: "Disclaimer", category: "Legal", description: "Draft information about the limits of opportunity discovery and career guidance.", sections: [
     { title: "Check the official source", text: "Listings may change after they are checked. Always confirm current requirements, dates, pay and application status on the official source. Unspecified fields are not promises." },
@@ -155,7 +157,7 @@ export function InformationPage({ pageKey }: { pageKey: InfoPageKey }) {
       <article className="min-w-0">
         {legal && <div className="mb-6 rounded-2xl border border-warning/30 bg-warning/5 p-5">
           <p className="font-medium text-warning">Draft — not yet finalized</p>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">This wording is a starting point for owner and legal review, not an approved legal policy. Operator details and applicable requirements are still being confirmed.</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Launchpath is operated by Suman Kumar. Contact: <a href={`mailto:${CONTACT_EMAIL}`} className="underline">{CONTACT_EMAIL}</a>. This wording is a starting point for owner and legal review, not an approved legal policy. Remaining terms and applicable requirements still need approval.</p>
         </div>}
         <div className="grid gap-4">
           {page.sections.map((section) => pageKey === "faqs" ? <details key={section.title} className="group rounded-2xl border bg-card p-5 sm:p-6">
@@ -166,6 +168,16 @@ export function InformationPage({ pageKey }: { pageKey: InfoPageKey }) {
             <p className="mt-3 text-sm leading-7 text-muted-foreground">{section.text}</p>
           </section>)}
         </div>
+        {legal && <section className="mt-6 rounded-2xl border bg-card p-6 sm:p-8" aria-label="Hosting and visitor analytics">
+          <h2 className="text-xl font-medium">Hosting and visitor analytics</h2>
+          <div className="mt-3 space-y-3 text-sm leading-7 text-muted-foreground">
+            <p>Lovable's visitor analytics uses no cookies, stores nothing on your device, does not keep IP addresses and does not identify visitors. Lovable collects this data for us. <a href="https://lovable.dev/privacy" target="_blank" rel="noopener noreferrer" className="underline">Lovable's privacy policy</a> explains how it handles it.</p>
+            <p>It records the pages visited, where visitors came from, their country, browser, operating system and device type, how long they stay, how fast pages load, errors, and clicks on buttons and links. Detailed data is kept for 90 days and daily summaries for a year.</p>
+            <p>We record clicks and other actions for every visitor, unless your browser sends a Global Privacy Control signal. We count basic visit statistics for every visitor: pages visited, time on page, page speed and errors. This uses no cookies and doesn't identify you.</p>
+            <p>Our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days.</p>
+            <p>Lovable Auth supports account sign-in and session storage, and Lovable Cloud stores the profile, saved opportunity and application information you submit. The site loads fonts from Google Fonts, which sends font requests to Google. External application and social links open other websites with their own privacy practices.</p>
+          </div>
+        </section>}
         {pageKey === "about" && <section className="mt-6 rounded-2xl border bg-surface p-6 sm:p-8">
           <div className="flex items-center gap-4"><span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-primary/10 text-xl font-medium text-primary">SK</span><div><p className="text-xs text-muted-foreground">Behind Launchpath</p><h2 className="mt-1 text-2xl font-medium">Suman Kumar</h2></div></div>
           <p className="mt-5 flex items-center gap-2 text-sm"><GraduationCap className="size-5 shrink-0 text-primary" />Undergraduate student · BTech CSE</p>
