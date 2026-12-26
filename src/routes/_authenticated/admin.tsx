@@ -16,7 +16,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useRoles } from "@/hooks/use-account";
 import { supabase } from "@/integrations/supabase/client";
 import { LEVEL_LABELS, timeAgo, TYPE_LABELS } from "@/lib/format";
-import { syncSourceNow } from "@/lib/ingest.functions";
+import { getSourceDiagnostics, syncSourceNow } from "@/lib/ingest.functions";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({ meta: [{ title: "Admin — Launchpath" }, { name: "robots", content: "noindex" }] }),
@@ -40,18 +40,11 @@ function useCompanies() {
 function Sources() {
   const queryClient = useQueryClient();
   const sync = useServerFn(syncSourceNow);
+  const getDiagnostics = useServerFn(getSourceDiagnostics);
   const [running, setRunning] = useState<string | null>(null);
   const sources = useQuery({
     queryKey: ["admin-sources"],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("opportunity_sources")
-        .select("id, label, kind, last_synced_at, last_status, last_error, last_count")
-        .neq("kind", "manual")
-        .order("label");
-      if (error) throw new Error(error.message);
-      return data ?? [];
-    },
+    queryFn: () => getDiagnostics(),
   });
   const run = useMutation({
     mutationFn: async (ids: string[]) => {

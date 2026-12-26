@@ -91,7 +91,7 @@ export const opportunityQuery = (id: string) =>
     queryFn: async () => {
       const { data, error } = await supabase
         .from("opportunities")
-        .select("*, company:companies(name, slug, careers_url), source:opportunity_sources(label, url, kind)")
+        .select("*, company:companies(name, slug, careers_url), source:public_opportunity_sources(label, url, kind)")
         .eq("id", id)
         .maybeSingle();
       if (error) throw new Error(error.message);
@@ -106,7 +106,7 @@ export const companiesQuery = (q: string) =>
     queryFn: async () => {
       let query = supabase
         .from("companies")
-        .select("id, slug, name, careers_url, industry, hq_country, sources:opportunity_sources(last_count, last_synced_at)")
+        .select("id, slug, name, careers_url, industry, hq_country, sources:public_opportunity_sources(last_count, last_synced_at)")
         .order("name")
         .limit(500);
       const term = clean(q);
@@ -124,7 +124,7 @@ export const companyQuery = (slug: string) =>
     queryFn: async () => {
       const { data, error } = await supabase
         .from("companies")
-        .select("*, sources:opportunity_sources(id, label, url, kind, last_synced_at, last_status, last_count)")
+        .select("*, sources:public_opportunity_sources(id, label, url, kind, last_synced_at, last_status, last_count)")
         .eq("slug", slug)
         .maybeSingle();
       if (error) throw new Error(error.message);
@@ -159,7 +159,7 @@ export const platformCountsQuery = queryOptions({
   queryFn: async () => {
     const [companies, sources] = await Promise.all([
       supabase.from("companies").select("id", { count: "exact", head: true }),
-      supabase.from("opportunity_sources").select("id", { count: "exact", head: true }).eq("last_status", "ok"),
+      supabase.from("public_opportunity_sources").select("id", { count: "exact", head: true }).eq("last_status", "ok"),
     ]);
     if (companies.error) throw new Error(companies.error.message);
     if (sources.error) throw new Error(sources.error.message);

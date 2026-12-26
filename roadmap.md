@@ -1,6 +1,7 @@
 # Launchpath roadmap
 
 ## Open
+- Security: restrict membership records, verify role checks, and review scan warnings
 - Legal pages: Suman Kumar confirmed as operator; remaining legal terms and owner approval are pending
 - X profile: no link supplied; leave unlinked
 - Communities: browse, create, join, discussion (tables exist)

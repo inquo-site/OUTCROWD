@@ -40,3 +40,5 @@ use the editor.
 - Filters live in the URL via `exploreSearchSchema`; every listing page shares `Explorer`.
 - Scheduled refresh hits `/api/public/hooks/sync-sources`, which must stay idempotent and limited to re-reading official feeds.
 - The stack is TanStack Start on Lovable Cloud with Lovable Auth; the Vite SPA, Supabase Auth, Python workers and Vercel named in the original brief are not used.
+- Public source attribution reads caller-scoped `public_opportunity_sources` with safe column grants; full source diagnostics use an independently admin-checked server function. Why: public discovery must not expose internal refresh errors.
+- `has_role` runs as the caller against self-only `user_roles` reads. Why: role checks need no elevated permissions or recursive policies.

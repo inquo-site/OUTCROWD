@@ -15,6 +15,41 @@
       "when": 1798193820772,
       "tag": "0001_grant_owner_admin",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798257606873,
+      "tag": "0002_restrict_membership_reads_and_self_role_checks",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798257688744,
+      "tag": "0003_protect_source_diagnostics",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798257721058,
+      "tag": "0004_verify_membership_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798257778229,
+      "tag": "0005_enforce_caller_scoped_source_summary",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798257813573,
+      "tag": "0006_verify_source_column_security",
+      "breakpoints": true
     }
   ]
 }

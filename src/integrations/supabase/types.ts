@@ -457,6 +457,13 @@ export type Database = {
             referencedRelation: "opportunity_sources"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "opportunities_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "public_opportunity_sources"
+            referencedColumns: ["id"]
+          },
         ]
       }
       opportunity_sources: {
@@ -774,7 +781,51 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      public_opportunity_sources: {
+        Row: {
+          company_id: string | null
+          id: string | null
+          is_active: boolean | null
+          kind: string | null
+          label: string | null
+          last_count: number | null
+          last_status: string | null
+          last_synced_at: string | null
+          url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          company_id?: string | null
+          id?: string | null
+          is_active?: boolean | null
+          kind?: string | null
+          label?: string | null
+          last_count?: number | null
+          last_status?: string | null
+          last_synced_at?: string | null
+          url?: string | null
+        }
+        Update: {
+          company_id?: string | null
+          id?: string | null
+          is_active?: boolean | null
+          kind?: string | null
+          label?: string | null
+          last_count?: number | null
+          last_status?: string | null
+          last_synced_at?: string | null
+          url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "opportunity_sources_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
       has_role: {
