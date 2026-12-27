@@ -71,6 +71,13 @@
       "when": 1798342397971,
       "tag": "0009_verify_private_message_isolation",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798342658035,
+      "tag": "0010_derive_profile_completion_from_validated_fields",
+      "breakpoints": true
     }
   ]
 }
