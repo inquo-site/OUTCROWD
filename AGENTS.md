@@ -38,7 +38,7 @@ use the editor.
 - Privilege roles (admin, moderator, recruiter, mentor) live in `user_roles`; what kind of student someone is lives on `profiles.student_type` and grants nothing.
 - Hackathons, scholarships and similar are rows in `opportunities` distinguished by `type`, not separate tables. Why: one search, save and tracking path for everything.
 - Filters live in the URL via `exploreSearchSchema`; every listing page shares `Explorer`.
-- Scheduled refresh hits `/api/public/hooks/sync-sources`, which must stay idempotent and limited to re-reading official feeds.
+- Scheduled refresh hits `/api/public/hooks/sync-sources`, authenticates through the generated managed-cron helper, and stays idempotent and limited to official feeds. Why: public callbacks must verify the scheduler before privileged writes.
 - The stack is TanStack Start on Lovable Cloud with Lovable Auth; the Vite SPA, Supabase Auth, Python workers and Vercel named in the original brief are not used.
 - Public source attribution reads caller-scoped `public_opportunity_sources` with safe column grants; full source diagnostics use an independently admin-checked server function. Why: public discovery must not expose internal refresh errors.
 - `has_role` runs as the caller against self-only `user_roles` reads. Why: role checks need no elevated permissions or recursive policies.
