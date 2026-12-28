@@ -1,0 +1,11 @@
+[build]
+  command = "bun run build"
+  # The build (Nitro's Netlify preset) writes static files to dist/, not dist/client.
+  publish = "dist"
+
+[build.environment]
+  # These identify the backend and sign-in app to the browser. They are public by design
+  # (each is also shipped as a VITE_* variable), but they are marked as secret in Netlify,
+  # so secret scanning would fail every build. Scanning stays on for everything else.
+  # Never add a real credential (service role key, cron secret, LOVABLE_API_KEY) here.
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL,LOVABLE_AUTH_CLIENT_ID,LOVABLE_AUTH_TENANT_ID,VITE_LOVABLE_AUTH_CLIENT_ID,VITE_LOVABLE_AUTH_TENANT_ID"
