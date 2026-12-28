@@ -10,6 +10,7 @@ export const exploreSearchSchema = z.object({
   type: z.string().optional(),
   mode: z.string().optional(),
   where: z.string().optional(),
+  country: z.string().optional(),
   paid: z.string().optional(),
   level: z.string().optional(),
   due: z.string().optional(),
@@ -18,6 +19,9 @@ export const exploreSearchSchema = z.object({
   page: z.number().optional(),
 });
 export type ExploreSearch = z.infer<typeof exploreSearchSchema>;
+
+/** Missing country means the default India view; "all" explicitly widens it. */
+export const isIndiaScope = (search: ExploreSearch) => search.country !== "all";
 
 /** Applies a filter change, dropping empty values and returning to the first page. */
 export function mergeSearch(prev: ExploreSearch, patch: Partial<Record<keyof ExploreSearch, string | number | boolean | undefined>>): ExploreSearch {
@@ -43,6 +47,8 @@ export interface ListScope {
 async function fetchOpportunities(search: ExploreSearch, scope: ListScope) {
   const page = Math.max(1, search.page ?? 1);
   let query = supabase.from("opportunities").select(LIST_COLUMNS, { count: "exact" });
+
+  if (isIndiaScope(search)) query = query.ilike("country", "%India%");
 
   if (!search.expired) query = query.eq("status", "open");
   if (scope.companyId) query = query.eq("company_id", scope.companyId);
@@ -134,9 +140,9 @@ export const companyQuery = (slug: string) =>
   });
 
 /** Open-listing counts per type for one company (or the whole platform), counted in the database. */
-export const typeCountsQuery = (companyId?: string) =>
+export const typeCountsQuery = (companyId?: string, country?: string) =>
   queryOptions({
-    queryKey: ["type-counts", companyId ?? "all"],
+    queryKey: ["type-counts", companyId ?? "all", country ?? "all"],
     queryFn: async () => {
       const types = ["internship", "job", "graduate_program", "research", "fellowship", "hackathon", "competition", "scholarship", "student_program", "event"];
       const counts: Record<string, number> = {};
@@ -144,6 +150,7 @@ export const typeCountsQuery = (companyId?: string) =>
         types.map(async (type) => {
           let query = supabase.from("opportunities").select("id", { count: "exact", head: true }).eq("status", "open").eq("type", type);
           if (companyId) query = query.eq("company_id", companyId);
+          if (country === "India") query = query.ilike("country", "%India%");
           const { count, error } = await query;
           if (error) throw new Error(error.message);
           counts[type] = count ?? 0;

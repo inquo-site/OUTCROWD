@@ -1,7 +1,33 @@
 import { describe, expect, it } from "vitest";
-import { classifyTitle, duplicateKey, htmlToText, isStale, normalizeWorkMode } from "@/lib/classify";
+import { classifyTitle, deriveCountry, duplicateKey, htmlToText, isStale, normalizeWorkMode } from "@/lib/classify";
 
 describe("listing ingestion rules", () => {
+  it("derives India from Indian city names and their aliases", () => {
+    for (const city of ["Bengaluru", "Bangalore", "Gurugram", "Gurgaon", "Mumbai", "Pune", "Chennai", "Kolkata", "Hyderabad", "Noida", "New Delhi", "Kochi"]) {
+      expect(deriveCountry(city)).toBe("India");
+    }
+  });
+
+  it("recognizes Remote - India without assuming all remote roles are Indian", () => {
+    expect(deriveCountry("Remote - India")).toBe("India");
+    expect(deriveCountry("Remote - US")).toBe("United States");
+    expect(deriveCountry("Remote")).toBeNull();
+  });
+
+  it("keeps all stated countries in multi-location strings without duplicates", () => {
+    expect(deriveCountry("Bengaluru; Gurugram")).toBe("India");
+    expect(deriveCountry("London, United Kingdom; Bengaluru, India; Mumbai, India")).toBe("India | United Kingdom");
+    expect(deriveCountry("Remote, Canada | Remote, United States")).toBe("Canada | United States");
+    expect(deriveCountry("Belfast, Northern Ireland")).toBe("United Kingdom");
+    expect(deriveCountry("Pune / Singapore")).toBe("India | Singapore");
+  });
+
+  it("leaves unknown locations empty and avoids partial-word and conflicting-city matches", () => {
+    for (const value of [null, undefined, "", "Worldwide", "APAC", "EMEA", "Indianapolis", "Indiana", "San Francisco, CA"]) expect(deriveCountry(value)).toBeNull();
+    expect(deriveCountry("Hyderabad, Pakistan")).toBe("Pakistan");
+    expect(deriveCountry("Delhi, United States")).toBe("United States");
+  });
+
   it("classifies titles by what the official title says", () => {
     expect(classifyTitle("Software Engineer Intern (Summer 2027)")).toBe("internship");
     expect(classifyTitle("Research Intern, Machine Learning")).toBe("internship");

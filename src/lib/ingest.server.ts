@@ -4,7 +4,7 @@
  * disappeared from the feed as expired. Runs on the server with the service role.
  */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { classifyTitle, duplicateKey, htmlToText, normalizeWorkMode, type OpportunityType, type WorkMode } from "./classify";
+import { classifyTitle, deriveCountry, duplicateKey, htmlToText, normalizeWorkMode, type OpportunityType, type WorkMode } from "./classify";
 
 interface FeedItem {
   external_id: string;
@@ -63,7 +63,7 @@ async function fetchGreenhouse(token: string): Promise<FeedItem[]> {
         apply_url: url,
         source_url: url,
         location,
-        country: null,
+        country: deriveCountry(location),
         work_mode: normalizeWorkMode(null, location),
         deadline: iso(j["application_deadline"]),
         posted_at: iso(j["first_published"]) ?? iso(j["updated_at"]),
@@ -93,7 +93,7 @@ async function fetchLever(token: string): Promise<FeedItem[]> {
         apply_url: str(j["applyUrl"]) ?? hosted,
         source_url: hosted,
         location,
-        country: str(j["country"]),
+        country: deriveCountry(location),
         work_mode: normalizeWorkMode(str(j["workplaceType"]), location),
         deadline: null,
         posted_at: iso(j["createdAt"]),
@@ -112,7 +112,6 @@ async function fetchAshby(token: string): Promise<FeedItem[]> {
     const id = str(j["id"]);
     if (!title || !jobUrl || !id || j["isListed"] === false) return [];
     const location = str(j["location"]);
-    const address = rec(rec(j["address"])["postalAddress"]);
     const html = str(j["descriptionHtml"]) ?? str(j["descriptionPlain"]);
     return [
       {
@@ -123,7 +122,7 @@ async function fetchAshby(token: string): Promise<FeedItem[]> {
         apply_url: str(j["applyUrl"]) ?? jobUrl,
         source_url: jobUrl,
         location,
-        country: str(address["addressCountry"]),
+        country: deriveCountry(location),
         work_mode: normalizeWorkMode(str(j["workplaceType"]), location),
         deadline: null,
         posted_at: iso(j["publishedAt"]),

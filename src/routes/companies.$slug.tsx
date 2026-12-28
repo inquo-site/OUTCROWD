@@ -14,7 +14,7 @@ export const Route = createFileRoute("/companies/$slug")({
     if (!company) throw notFound();
     const [list, counts] = await Promise.all([
       context.queryClient.ensureQueryData(opportunitiesQuery(deps.search, { companyId: company.id })),
-      context.queryClient.ensureQueryData(typeCountsQuery(company.id)),
+      context.queryClient.ensureQueryData(typeCountsQuery(company.id, deps.search.country === "all" ? "all" : "India")),
     ]);
     return { company, list, counts };
   },
@@ -43,7 +43,7 @@ function Page() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const feeds = company.sources.filter((s) => s.kind !== "manual");
-  const hasListings = Object.values(counts).some((n) => n > 0) || list.total > 0 || Object.keys(search).length > 0;
+  const hasListings = feeds.length > 0 || Object.values(counts).some((n) => n > 0) || list.total > 0 || Object.keys(search).length > 0;
 
   return (
     <>
@@ -72,7 +72,8 @@ function Page() {
           </div>
         </div>
 
-        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Open listings by type">
+        <p className="mt-6 text-xs text-muted-foreground">{search.country === "all" ? "Worldwide open listings by type" : "India open listings by type"}</p>
+        <ul className="mt-2 flex flex-wrap gap-2" aria-label="Open listings by type">
           {Object.entries(counts)
             .filter(([, n]) => n > 0)
             .map(([type, n]) => (

@@ -16,6 +16,32 @@ export type OpportunityType =
 
 export type WorkMode = "remote" | "hybrid" | "onsite" | "unspecified";
 
+/** Canonical countries, matched only as whole words in the feed's location text.
+ * Shared with the one-off backfill so existing and newly ingested rows agree. */
+export const LOCATION_COUNTRIES: ReadonlyArray<readonly [string, string]> = [
+  ["India", "india|bharat"],
+  ["United States", "united states(?: of america)?|usa|u\\.s\\.a\\.?|us|u\\.s\\.?"],
+  ["United Kingdom", "united kingdom|uk|u\\.k\\.?|great britain|england|scotland|wales|northern ireland"],
+  ...["Canada", "Australia", "Singapore", "Japan", "South Korea", "Ireland", "Germany", "France", "Brazil", "Poland", "Sweden", "Switzerland", "Spain", "Netherlands", "Italy", "Israel", "Mexico", "Colombia", "Argentina", "Chile", "Portugal", "Lithuania", "Denmark", "Norway", "Finland", "Belgium", "Austria", "New Zealand", "China", "Taiwan", "Hong Kong", "Indonesia", "Malaysia", "Philippines", "Thailand", "Vietnam", "Pakistan", "Bangladesh", "Sri Lanka", "Nepal", "United Arab Emirates", "Saudi Arabia", "South Africa", "Nigeria", "Kenya", "Egypt", "Turkey", "Romania", "Czech Republic", "Ukraine", "Greece", "Hungary", "Estonia"].map((country): readonly [string, string] => [country, country === "Ireland" ? "(?<!northern )ireland" : country.toLowerCase()]),
+];
+
+export const INDIAN_CITY_PATTERN = "bengaluru|bangalore|mumbai|bombay|new delhi|delhi|noida|greater noida|gurugram|gurgaon|pune|chennai|madras|kolkata|calcutta|hyderabad|secunderabad|ahmedabad|ahmadabad|chandigarh|mohali|jaipur|kochi|cochin|thiruvananthapuram|trivandrum|coimbatore|indore|lucknow|nagpur|bhubaneswar|bhubaneshwar|visakhapatnam|vizag|mysuru|mysore|mangalore|mangaluru|surat|vadodara|gandhinagar|patna|ranchi|guwahati|navi mumbai|thane|nashik|nasik|trichy|tiruchirappalli|madurai|vijayawada|warangal";
+
+const locationPattern = (pattern: string) => new RegExp(`(^|[^a-z])(?:${pattern})(?=$|[^a-z])`, "i");
+
+/** Multi-country listings retain every stated country. Remote alone is not India.
+ * An explicit country takes precedence over a city alias within one location. */
+export function deriveCountry(location: string | null | undefined): string | null {
+  if (!location?.trim()) return null;
+  const countries = new Set<string>();
+  for (const part of location.split(/;|\||\s\/\s|\s+or\s+/i)) {
+    const explicit = LOCATION_COUNTRIES.filter(([, pattern]) => locationPattern(pattern).test(part));
+    if (explicit.length) explicit.forEach(([country]) => countries.add(country));
+    else if (locationPattern(INDIAN_CITY_PATTERN).test(part)) countries.add("India");
+  }
+  return countries.size ? [...countries].sort().join(" | ") : null;
+}
+
 /** Classifies a listing from an official job board by its title. */
 export function classifyTitle(title: string): OpportunityType {
   const t = title.toLowerCase();

@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { LEVEL_LABELS, MODE_LABELS, TYPE_LABELS } from "@/lib/format";
-import { type ExploreSearch, type ListScope, type OpportunityListItem, PAGE_SIZE } from "@/lib/opportunities";
+import { type ExploreSearch, type ListScope, type OpportunityListItem, isIndiaScope, PAGE_SIZE } from "@/lib/opportunities";
 import { OpportunityCard } from "./OpportunityCard";
 
 type Patch = Partial<Record<keyof ExploreSearch, string | number | boolean | undefined>>;
@@ -81,11 +81,22 @@ export function Explorer(props: { search: ExploreSearch; data: ExplorerData; sco
   const showType = Object.keys(typeOptions).length > 1;
   const { total, page } = data;
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const hasFilters = Object.keys(search).length > 0;
+  const indiaOnly = isIndiaScope(search);
+  const hasFilters = Object.keys(search).some((key) => key !== "country");
+  const isFiltered = indiaOnly || hasFilters;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
-      <aside>
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
+      <aside className="min-w-0">
+        <div className="mb-3 rounded-2xl border bg-card p-4">
+          <div className="flex items-center justify-between gap-3">
+            <Label htmlFor="f-india">India only</Label>
+            <Switch id="f-india" checked={indiaOnly} onCheckedChange={(checked) => onChange({ country: checked ? undefined : "all" })} />
+          </div>
+          <p className="mt-2 text-xs text-muted-foreground">
+            {indiaOnly ? "Showing locations stated in India. Turn off for worldwide results." : "Showing worldwide results, including unspecified locations."}
+          </p>
+        </div>
         <Button variant="secondary" className="mb-3 w-full lg:hidden" onClick={() => setShowFilters((v) => !v)} aria-expanded={showFilters}>
           <SlidersHorizontal /> {showFilters ? "Hide filters" : "Show filters"}
         </Button>
@@ -121,14 +132,14 @@ export function Explorer(props: { search: ExploreSearch; data: ExplorerData; sco
         </form>
       </aside>
 
-      <section aria-live="polite" aria-busy={isFetching}>
+      <section className="min-w-0" aria-live="polite" aria-busy={isFetching}>
         {total === 0 ? (
           <div className="rounded-2xl border bg-card p-10 text-center">
             <SearchX className="mx-auto size-8 text-muted-foreground" />
-            <p className="mt-3 font-medium">{hasFilters ? "No listings match these filters" : "No verified listings here yet"}</p>
+            <p className="mt-3 font-medium">{isFiltered ? "No listings match these filters" : "No verified listings here yet"}</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              {hasFilters
-                ? "Try removing a filter or widening the location."
+              {isFiltered
+                ? "Try removing a filter or turning off India only for worldwide results."
                 : "Listings appear here once they are confirmed from an official source."}
             </p>
             {hasFilters ? (
@@ -142,7 +153,7 @@ export function Explorer(props: { search: ExploreSearch; data: ExplorerData; sco
             <p className="mb-3 text-sm text-muted-foreground">
               {total.toLocaleString("en")} {total === 1 ? "listing" : "listings"}
             </p>
-            <div className={`grid gap-4 sm:grid-cols-2 xl:grid-cols-3 ${isFetching ? "opacity-60" : ""}`}>
+            <div className={`grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 ${isFetching ? "opacity-60" : ""}`}>
               {data.items.map((item) => (
                 <OpportunityCard key={item.id} item={item} />
               ))}
