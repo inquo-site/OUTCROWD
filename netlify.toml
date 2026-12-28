@@ -1,0 +1,9 @@
+[build]
+  command = "bun run build"
+  # Nitro's Netlify preset writes public assets directly to dist.
+  publish = "dist"
+
+[build.environment]
+  # These public identifiers are also supplied to the browser as VITE_* values.
+  # Netlify has reported matches under both the server and browser variable names.
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL,LOVABLE_AUTH_CLIENT_ID,LOVABLE_AUTH_TENANT_ID,VITE_LOVABLE_AUTH_CLIENT_ID,VITE_LOVABLE_AUTH_TENANT_ID"
