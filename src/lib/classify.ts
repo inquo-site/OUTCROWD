@@ -16,6 +16,37 @@ export type OpportunityType =
 
 export type WorkMode = "remote" | "hybrid" | "onsite" | "unspecified";
 
+export type CareerStage = "student" | "entry" | "experienced" | "unknown";
+// JS/Postgres-compatible patterns also used to generate the database backfill.
+export const CAREER_PATTERNS = {
+  experienced: "senior|sr|staff|lead|principal|manager|director",
+  student: "intern(ship)?s?|co-?op|apprentice(ship)?|working student|student",
+  entry: "entry[- ]level|junior|jr|new grad(uate)?s?|recent grad(uate)?s?|university grad(uate)?s?|graduate (program|engineer|trainee)|early[- ]career|campus hire|fresher|fresh graduate",
+  enrolled: "currently enrolled|must be enrolled|enrolled in|current (undergraduate|postgraduate|university|college) student",
+  noExperience: "no (prior |previous |professional )?experience (required|necessary)|zero experience required",
+  years: "([0-9]{1,2})(?:\\s*[-–]\\s*[0-9]{1,2})?\\s*\\+?\\s*(?:years?|yrs?)(?:['’])?\\s+(?:(?:of|relevant|professional|commercial|work|industry|hands-on|software|engineering|sales|development)\\s+){0,5}experience",
+  tech: "software|developer|programmer|full[- ]stack|front[- ]end|back[- ]end|machine learning|data (engineer|scientist|analyst)|artificial intelligence|devops|sre|site reliability|cloud engineer|security (engineer|analyst)|cybersecurity|qa engineer|test engineer|quality assurance engineer|embedded|firmware|hardware engineer|computer science",
+} as const;
+const wordPattern = (value: string) => new RegExp(`(^|[^a-z0-9])(?:${value})(?=$|[^a-z0-9])`, "i");
+
+/** Titles override incidental references to managers elsewhere in descriptions.
+ * Explicit minimum experience of 0–2 years is entry; 3+ is experienced.
+ * No stage is guessed from a generic job title or a degree requirement alone. */
+export function deriveCareerStage(title: string, requirements?: string | null): CareerStage {
+  if (wordPattern(CAREER_PATTERNS.experienced).test(title)) return "experienced";
+  const text = (requirements ?? "").toLowerCase();
+  const years = [...text.matchAll(new RegExp(CAREER_PATTERNS.years, "g"))].map((m) => Number(m[1]));
+  if (years.some((n) => n >= 3)) return "experienced";
+  if (wordPattern(CAREER_PATTERNS.student).test(title) || wordPattern(CAREER_PATTERNS.enrolled).test(text)) return "student";
+  if (wordPattern(CAREER_PATTERNS.entry).test(title) || years.length > 0 || wordPattern(CAREER_PATTERNS.noExperience).test(text)) return "entry";
+  return "unknown";
+}
+
+/** Rank technical titles, not every role at a technology company. */
+export function isTechRole(title: string): boolean {
+  return wordPattern(CAREER_PATTERNS.tech).test(title) && !/\b(sales|recruiter|recruiting|marketing)\b/i.test(title);
+}
+
 /** Canonical countries, matched only as whole words in the feed's location text.
  * Shared with the one-off backfill so existing and newly ingested rows agree. */
 export const LOCATION_COUNTRIES: ReadonlyArray<readonly [string, string]> = [

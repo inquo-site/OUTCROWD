@@ -1,6 +1,7 @@
 # Launchpath roadmap
 
 ## Open
+- Career discovery: classify and backfill stages, prioritize tech, verify the all-stages toggle
 - Security follow-up: publish authenticated refresh, then verify its first hourly run and retire paused legacy schedule; non-relocatable hosting extension warning remains
 - Legal pages: Suman Kumar confirmed as operator; remaining legal terms and owner approval are pending
 - X profile: no link supplied; leave unlinked
