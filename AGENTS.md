@@ -42,3 +42,4 @@ use the editor.
 - The stack is TanStack Start on Lovable Cloud with Lovable Auth; the Vite SPA, Supabase Auth, Python workers and Vercel named in the original brief are not used.
 - Public source attribution reads caller-scoped `public_opportunity_sources` with safe column grants; full source diagnostics use an independently admin-checked server function. Why: public discovery must not expose internal refresh errors.
 - `has_role` runs as the caller against self-only `user_roles` reads. Why: role checks need no elevated permissions or recursive policies.
+- Home opportunity counters start from loader data, then refresh a caller-scoped aggregate on private data-free count broadcasts; never stream feed rows. Why: SSR stays consistent and bulk ingestion does not flood visitors with listing payloads.

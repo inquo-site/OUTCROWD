@@ -5,15 +5,16 @@ import { SignUp } from "@/components/site/AuthControls";
 import { RouteError } from "@/components/site/RouteError";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useLiveOpportunityCounts } from "@/hooks/use-live-opportunity-counts";
 import { lovable } from "@/integrations/lovable-client";
 import { formatDate, TYPE_LABELS } from "@/lib/format";
-import { companiesQuery, opportunitiesQuery, platformCountsQuery, typeCountsQuery } from "@/lib/opportunities";
+import { companiesQuery, opportunitiesQuery, platformCountsQuery, openCountsQuery } from "@/lib/opportunities";
 
 // The home route ships no og:image, so serve-time hosting can inject the project's social preview.
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
     const [counts, platform, latest, companies] = await Promise.all([
-      context.queryClient.ensureQueryData(typeCountsQuery()),
+      context.queryClient.ensureQueryData(openCountsQuery),
       context.queryClient.ensureQueryData(platformCountsQuery),
       context.queryClient.ensureQueryData(opportunitiesQuery({}, { types: ["internship", "graduate_program"] })),
       context.queryClient.ensureQueryData(companiesQuery("")),
@@ -49,8 +50,7 @@ function Index() {
   const { data: session } = lovable.auth.useSession();
   const navigate = useNavigate();
   const [q, setQ] = useState("");
-  const totalOpen = Object.values(counts).reduce((sum, n) => sum + n, 0);
-  const students = (counts["internship"] ?? 0) + (counts["graduate_program"] ?? 0);
+  const { totalOpen, students, status } = useLiveOpportunityCounts(counts);
   const n = (value: number) => value.toLocaleString("en");
 
   return (
@@ -114,7 +114,7 @@ function Index() {
       </section>
 
       <section className="container-page py-10" aria-label="Live numbers">
-        <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4" aria-live="polite" aria-atomic="true">
           {[
             { label: "Open listings right now", value: n(totalOpen), tone: "text-foreground" },
             { label: "Internships and new-grad roles", value: n(students), tone: "text-brand-blue" },
@@ -127,7 +127,10 @@ function Index() {
             </div>
           ))}
         </dl>
-        <p className="mt-3 text-xs text-muted-foreground">Counted live from the listings on this site.</p>
+        <p className="mt-3 text-xs text-muted-foreground" role="status">
+          {status === "live" ? "Live updates connected" : status === "error" ? "Updates unavailable — showing last confirmed counts" : status === "fallback" ? "Auto-refreshing every minute" : "Connecting live updates…"}
+          {" · Worldwide open listings from official sources. Internships + graduate programs count as new-grad roles."}
+        </p>
       </section>
 
       <section className="container-page py-14">

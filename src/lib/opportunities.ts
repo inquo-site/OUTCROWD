@@ -4,6 +4,20 @@ import { supabase } from "@/integrations/supabase/client";
 
 export const PAGE_SIZE = 24;
 
+/** Both home-page counters share one caller-scoped database snapshot. */
+export const openCountsQuery = queryOptions({
+  queryKey: ["open-opportunity-counts"],
+  queryFn: async () => {
+    const { data, error } = await supabase.rpc("open_opportunity_counts").single();
+    if (error) throw new Error(error.message);
+    if (!data) throw new Error("Opportunity counts unavailable");
+    return { totalOpen: Number(data.total_open), students: Number(data.student_open) };
+  },
+  staleTime: 10_000,
+});
+
+export type OpenCounts = { totalOpen: number; students: number };
+
 /** Filters shared by every listing page; they live in the URL so results can be shared. */
 export const exploreSearchSchema = z.object({
   q: z.string().optional(),

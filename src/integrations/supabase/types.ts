@@ -835,6 +835,13 @@ export type Database = {
         }
         Returns: boolean
       }
+      open_opportunity_counts: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          student_open: number
+          total_open: number
+        }[]
+      }
     }
     Enums: {
       app_role: "admin" | "moderator" | "recruiter" | "mentor"
