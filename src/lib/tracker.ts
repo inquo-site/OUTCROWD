@@ -2,7 +2,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
 const OPPORTUNITY =
-  "opportunity:opportunities(id, type, title, organizer, location, country, work_mode, is_paid, deadline, posted_at, status, last_verified_at, apply_url, company:companies(name, slug))" as const;
+  "opportunity:opportunities(id, type, title, career_stage, is_tech_role, organizer, location, country, work_mode, is_paid, deadline, posted_at, status, last_verified_at, apply_url, company:companies(name, slug))" as const;
 
 export const applicationsQuery = (userId: string) =>
   queryOptions({

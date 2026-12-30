@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { LEVEL_LABELS, MODE_LABELS, TYPE_LABELS } from "@/lib/format";
-import { type ExploreSearch, type ListScope, type OpportunityListItem, isIndiaScope, PAGE_SIZE } from "@/lib/opportunities";
+import { type ExploreSearch, type ListScope, type OpportunityListItem, isIndiaScope, isEarlyCareerScope, PAGE_SIZE } from "@/lib/opportunities";
 import { OpportunityCard } from "./OpportunityCard";
 
 type Patch = Partial<Record<keyof ExploreSearch, string | number | boolean | undefined>>;
@@ -82,8 +82,9 @@ export function Explorer(props: { search: ExploreSearch; data: ExplorerData; sco
   const { total, page } = data;
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const indiaOnly = isIndiaScope(search);
-  const hasFilters = Object.keys(search).some((key) => key !== "country");
-  const isFiltered = indiaOnly || hasFilters;
+  const earlyCareerOnly = isEarlyCareerScope(search);
+  const hasFilters = Object.keys(search).some((key) => key !== "country" && key !== "career");
+  const isFiltered = indiaOnly || earlyCareerOnly || hasFilters;
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
@@ -95,6 +96,15 @@ export function Explorer(props: { search: ExploreSearch; data: ExplorerData; sco
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
             {indiaOnly ? "Showing locations stated in India. Turn off for worldwide results." : "Showing worldwide results, including unspecified locations."}
+          </p>
+        </div>
+        <div className="mb-3 rounded-2xl border bg-card p-4">
+          <div className="flex items-center justify-between gap-3">
+            <Label htmlFor="f-career">All career stages</Label>
+            <Switch id="f-career" checked={!earlyCareerOnly} onCheckedChange={(checked) => onChange({ career: checked ? "all" : undefined })} />
+          </div>
+          <p className="mt-2 text-xs text-muted-foreground">
+            {earlyCareerOnly ? "Showing student and entry-level roles. Turn on for every stage, including unspecified." : "Showing all career stages, including experienced and unspecified."} Technical roles appear first.
           </p>
         </div>
         <Button variant="secondary" className="mb-3 w-full lg:hidden" onClick={() => setShowFilters((v) => !v)} aria-expanded={showFilters}>
@@ -114,7 +124,7 @@ export function Explorer(props: { search: ExploreSearch; data: ExplorerData; sco
           <FilterSelect id="f-level" label="Education level" value={search.level} options={LEVEL_LABELS} anyLabel="Any" onChange={(level) => onChange({ level })} />
           <FilterSelect id="f-paid" label="Pay" value={search.paid} options={{ yes: "Paid", no: "Unpaid" }} anyLabel="Any" onChange={(paid) => onChange({ paid })} />
           <FilterSelect id="f-due" label="Deadline" value={search.due} options={{ "7": "Closing within 7 days", "30": "Closing within 30 days", "90": "Closing within 90 days" }} anyLabel="Any time" onChange={(due) => onChange({ due })} />
-          <FilterSelect id="f-sort" label="Sort by" value={search.sort} options={{ deadline: "Deadline, soonest first" }} anyLabel="Newest first" onChange={(sort) => onChange({ sort })} />
+          <FilterSelect id="f-sort" label="Sort by" value={search.sort} options={{ deadline: "Tech first, then deadline" }} anyLabel="Tech first, then newest" onChange={(sort) => onChange({ sort })} />
           <div className="flex items-center justify-between gap-3">
             <Label htmlFor="f-expired" className="text-sm">
               Include closed and expired
@@ -139,7 +149,7 @@ export function Explorer(props: { search: ExploreSearch; data: ExplorerData; sco
             <p className="mt-3 font-medium">{isFiltered ? "No listings match these filters" : "No verified listings here yet"}</p>
             <p className="mt-1 text-sm text-muted-foreground">
               {isFiltered
-                ? "Try removing a filter or turning off India only for worldwide results."
+                ? "Try removing a filter, turning on All career stages, or turning off India only for worldwide results."
                 : "Listings appear here once they are confirmed from an official source."}
             </p>
             {hasFilters ? (

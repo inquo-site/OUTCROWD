@@ -85,6 +85,20 @@
       "when": 1798515921127,
       "tag": "0011_live_public_opportunity_counts",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1798601361556,
+      "tag": "0012_classify_listing_career_stages",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1798601452963,
+      "tag": "0013_verify_career_stage_rules",
+      "breakpoints": true
     }
   ]
 }

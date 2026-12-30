@@ -4,7 +4,7 @@
  * disappeared from the feed as expired. Runs on the server with the service role.
  */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { classifyTitle, deriveCountry, duplicateKey, htmlToText, normalizeWorkMode, type OpportunityType, type WorkMode } from "./classify";
+import { classifyTitle, deriveCareerStage, isTechRole, deriveCountry, duplicateKey, htmlToText, normalizeWorkMode, type OpportunityType, type WorkMode } from "./classify";
 
 interface FeedItem {
   external_id: string;
@@ -83,7 +83,12 @@ async function fetchLever(token: string): Promise<FeedItem[]> {
     if (!title || !hosted || !id) return [];
     const cats = rec(j["categories"]);
     const location = str(cats["location"]);
-    const plain = str(j["descriptionPlain"]);
+    // Lever publishes requirements in its lists, separately from the introduction.
+    const lists = Array.isArray(j["lists"]) ? j["lists"] : [];
+    const plain = [str(j["descriptionPlain"]), ...lists.map((list) => {
+      const value = rec(list);
+      return [str(value["text"]), str(value["content"])].filter(Boolean).join("\n");
+    }), str(j["additionalPlain"])].filter(Boolean).join("\n\n");
     return [
       {
         external_id: id,
@@ -173,6 +178,8 @@ export async function syncSource(sourceId: string): Promise<SyncResult> {
         company_id: source.company_id,
         source_id: source.id,
         experience_level: EXPERIENCE[type] ?? null,
+        career_stage: deriveCareerStage(item.title, item.description),
+        is_tech_role: isTechRole(item.title),
         status: closed ? "closed" : "open",
         last_verified_at: startedAt,
         expired_at: null,

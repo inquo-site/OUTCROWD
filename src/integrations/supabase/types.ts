@@ -338,6 +338,7 @@ export type Database = {
       opportunities: {
         Row: {
           apply_url: string
+          career_stage: string
           company_id: string | null
           country: string | null
           created_at: string
@@ -356,6 +357,7 @@ export type Database = {
           id: string
           is_hidden: boolean
           is_paid: boolean | null
+          is_tech_role: boolean
           last_verified_at: string
           location: string | null
           organizer: string | null
@@ -374,6 +376,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           apply_url: string
+          career_stage?: string
           company_id?: string | null
           country?: string | null
           created_at?: string
@@ -392,6 +395,7 @@ export type Database = {
           id?: string
           is_hidden?: boolean
           is_paid?: boolean | null
+          is_tech_role?: boolean
           last_verified_at?: string
           location?: string | null
           organizer?: string | null
@@ -409,6 +413,7 @@ export type Database = {
         }
         Update: {
           apply_url?: string
+          career_stage?: string
           company_id?: string | null
           country?: string | null
           created_at?: string
@@ -427,6 +432,7 @@ export type Database = {
           id?: string
           is_hidden?: boolean
           is_paid?: boolean | null
+          is_tech_role?: boolean
           last_verified_at?: string
           location?: string | null
           organizer?: string | null
@@ -828,6 +834,10 @@ export type Database = {
       }
     }
     Functions: {
+      derive_listing_career_stage: {
+        Args: { _requirements: string; _title: string }
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -835,6 +845,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_listing_tech_role: { Args: { _title: string }; Returns: boolean }
       open_opportunity_counts: {
         Args: Record<PropertyKey, never>
         Returns: {

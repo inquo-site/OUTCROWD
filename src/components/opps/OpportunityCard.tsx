@@ -21,6 +21,7 @@ export function OpportunityCard({ item }: { item: OpportunityListItem }) {
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="secondary">{TYPE_LABELS[item.type] ?? item.type}</Badge>
             <StatusBadge status={status} />
+            <Badge variant="outline">{({ student: "Student", entry: "Entry level", experienced: "Experienced", unknown: "Career stage not specified" } as Record<string, string>)[item.career_stage] ?? "Career stage not specified"}</Badge>
           </div>
           <h3 className="text-base font-medium leading-snug">
             <Link to="/opportunities/$id" params={{ id: item.id }} className="after:absolute after:inset-0 hover:underline">
