@@ -23,9 +23,9 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "Launchpath — verified internships, jobs and hackathons for students" },
+      { title: "tier2x — verified internships, jobs and hackathons for students" },
       { name: "description", content: "One place for students to find internships, jobs, graduate programs and hackathons from official sources, save them and track applications." },
-      { property: "og:title", content: "Launchpath — verified opportunities for students" },
+      { property: "og:title", content: "tier2x — verified opportunities for students" },
       { property: "og:description", content: "Internships, jobs, graduate programs and hackathons from official sources. Save them and track every application." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -63,7 +63,7 @@ function Index() {
             Every opportunity, straight from the source
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
-            Launchpath brings internships, jobs, graduate programs and hackathons into one place. Every listing links to its official page and shows when it was last verified.
+            tier2x brings internships, jobs, graduate programs and hackathons into one place. Every listing links to its official page and shows when it was last verified.
           </p>
           <form
             className="mx-auto mt-8 flex max-w-xl gap-2 rounded-2xl border bg-card p-2"
@@ -153,7 +153,7 @@ function Index() {
           <div>
             <h2 className="text-3xl font-medium sm:text-4xl">Nothing here is made up</h2>
             <p className="mt-4 text-muted-foreground">
-              Students lose hours to dead links and reposted rumours. Launchpath only shows what an official source says, and tells you when a listing has gone.
+              Students lose hours to dead links and reposted rumours. tier2x only shows what an official source says, and tells you when a listing has gone.
             </p>
           </div>
           <ol className="grid gap-3">

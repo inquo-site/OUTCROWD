@@ -785,6 +785,31 @@ export type Database = {
         }
         Relationships: []
       }
+      verified_expansion_stage: {
+        Row: {
+          batch: string
+          company_slug: string | null
+          payload: NonNullable<Json>
+          source_identifier: string | null
+          source_kind: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          batch: string
+          company_slug?: string | null
+          payload: NonNullable<Json>
+          source_identifier?: string | null
+          source_kind?: string | null
+        }
+        Update: {
+          batch?: string
+          company_slug?: string | null
+          payload?: NonNullable<Json>
+          source_identifier?: string | null
+          source_kind?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       public_opportunity_sources: {

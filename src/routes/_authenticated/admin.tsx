@@ -19,7 +19,7 @@ import { LEVEL_LABELS, timeAgo, TYPE_LABELS } from "@/lib/format";
 import { getSourceDiagnostics, syncSourceNow } from "@/lib/ingest.functions";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => ({ meta: [{ title: "Admin — Launchpath" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Admin — tier2x" }, { name: "robots", content: "noindex" }] }),
   component: Page,
 });
 

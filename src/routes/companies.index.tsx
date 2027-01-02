@@ -13,9 +13,9 @@ export const Route = createFileRoute("/companies/")({
   loader: ({ context, deps }) => context.queryClient.ensureQueryData(companiesQuery(deps.q)),
   head: () => ({
     meta: [
-      { title: "Company explorer — Launchpath" },
+      { title: "Company explorer — tier2x" },
       { name: "description", content: "Search companies and see their internships, jobs and graduate programs, with links to each official careers site." },
-      { property: "og:title", content: "Company explorer — Launchpath" },
+      { property: "og:title", content: "Company explorer — tier2x" },
       { property: "og:description", content: "Company-wise internships, jobs and graduate programs with official career links." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

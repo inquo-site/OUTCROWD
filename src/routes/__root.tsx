@@ -87,14 +87,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Launchpath — verified opportunities for students" },
+      { title: "tier2x — verified opportunities for students" },
       {
         name: "description",
         content:
           "Internships, jobs, graduate programs and research roles from official company career pages, in one place for students and early-career developers.",
       },
-      { name: "author", content: "Launchpath" },
-      { property: "og:title", content: "Launchpath — verified opportunities for students" },
+      { name: "author", content: "tier2x" },
+      { property: "og:title", content: "tier2x — verified opportunities for students" },
       {
         property: "og:description",
         content: "Verified student opportunities from official company career pages, in one place.",

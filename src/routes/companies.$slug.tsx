@@ -19,8 +19,8 @@ export const Route = createFileRoute("/companies/$slug")({
     return { company, list, counts };
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: "Company — Launchpath" }, { name: "robots", content: "noindex" }] };
-    const title = `${loaderData.company.name} internships, jobs and programs — Launchpath`;
+    if (!loaderData) return { meta: [{ title: "Company — tier2x" }, { name: "robots", content: "noindex" }] };
+    const title = `${loaderData.company.name} internships, jobs and programs — tier2x`;
     const description = `Opportunities at ${loaderData.company.name} from its official job board, with a link to the official careers site.`;
     return {
       meta: [

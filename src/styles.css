@@ -81,7 +81,7 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* Launchpath: one dark look inspired by outcrowd.io — near-black canvas, soft grey panels,
+/* tier2x: one dark look inspired by outcrowd.io — near-black canvas, soft grey panels,
    a single orange-red action colour and blue / yellow / green data accents. */
 :root {
   color-scheme: dark;

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
-/** Launchpath brand mark: an upward path with a launch point. */
+/** tier2x brand mark: an upward path with a launch point. */
 export function LogoMark({ className = "size-7" }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
@@ -19,9 +19,9 @@ export function LogoMark({ className = "size-7" }: { className?: string }) {
 
 export function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2 text-foreground" aria-label="Launchpath home">
+    <Link to="/" className="flex items-center gap-2 text-foreground" aria-label="tier2x home">
       <LogoMark />
-      <span className="text-base font-medium tracking-tight">Launchpath</span>
+      <span className="text-base font-medium tracking-tight">tier2x</span>
     </Link>
   );
 }

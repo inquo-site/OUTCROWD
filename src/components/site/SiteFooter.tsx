@@ -37,7 +37,7 @@ export function SiteFooter() {
           </nav>
         </div>
         <div className="mt-10 flex flex-col justify-between gap-3 border-t pt-6 sm:flex-row">
-          <p className="text-xs text-muted-foreground">© {new Date().getUTCFullYear()} Launchpath. All rights reserved.</p>
+          <p className="text-xs text-muted-foreground">© {new Date().getUTCFullYear()} tier2x. All rights reserved.</p>
           <p className="text-xs text-muted-foreground">Official sources. No invented opportunities.</p>
         </div>
       </div>

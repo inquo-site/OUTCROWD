@@ -4,7 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useProfile } from "@/hooks/use-account";
 
 export const Route = createFileRoute("/_authenticated/onboarding")({
-  head: () => ({ meta: [{ title: "Set up your profile — Launchpath" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Set up your profile — tier2x" }, { name: "robots", content: "noindex" }] }),
   component: Page,
 });
 

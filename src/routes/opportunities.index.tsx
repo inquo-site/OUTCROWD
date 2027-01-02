@@ -11,9 +11,9 @@ export const Route = createFileRoute("/opportunities/")({
   loader: ({ context, deps }) => context.queryClient.ensureQueryData(opportunitiesQuery(deps.search, SCOPE)),
   head: () => ({
     meta: [
-      { title: "Explore opportunities — Launchpath" },
+      { title: "Explore opportunities — tier2x" },
       { name: "description", content: "Search verified internships, jobs, graduate programs, research roles and more from official sources." },
-      { property: "og:title", content: "Explore opportunities — Launchpath" },
+      { property: "og:title", content: "Explore opportunities — tier2x" },
       { property: "og:description", content: "Search verified internships, jobs, graduate programs, research roles and more from official sources." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

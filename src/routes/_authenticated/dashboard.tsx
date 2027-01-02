@@ -10,7 +10,7 @@ import { opportunitiesQuery } from "@/lib/opportunities";
 import { applicationsQuery, savedQuery } from "@/lib/tracker";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({ meta: [{ title: "Dashboard — Launchpath" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Dashboard — tier2x" }, { name: "robots", content: "noindex" }] }),
   component: Page,
 });
 

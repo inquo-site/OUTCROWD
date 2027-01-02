@@ -11,10 +11,10 @@ export const Route = createFileRoute("/login")({
   },
   head: () => ({
     meta: [
-      { title: "Sign in — Launchpath" },
-      { name: "description", content: "Sign in or create a free Launchpath account to save listings and track applications." },
-      { property: "og:title", content: "Sign in — Launchpath" },
-      { property: "og:description", content: "Save listings and track your applications on Launchpath." },
+      { title: "Sign in — tier2x" },
+      { name: "description", content: "Sign in or create a free tier2x account to save listings and track applications." },
+      { property: "og:title", content: "Sign in — tier2x" },
+      { property: "og:description", content: "Save listings and track your applications on tier2x." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -30,7 +30,7 @@ function Page() {
       <div className="container-page relative grid min-h-[70vh] place-items-center py-16">
         <div className="panel w-full max-w-md p-8 text-center">
           <LogoMark className="mx-auto size-10" />
-          <h1 className="mt-5 text-2xl font-medium">Welcome to Launchpath</h1>
+          <h1 className="mt-5 text-2xl font-medium">Welcome to tier2x</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Sign in to save listings, track applications and build your student profile.
           </p>

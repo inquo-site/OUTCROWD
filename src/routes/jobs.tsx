@@ -11,9 +11,9 @@ export const Route = createFileRoute("/jobs")({
   loader: ({ context, deps }) => context.queryClient.ensureQueryData(opportunitiesQuery(deps.search, SCOPE)),
   head: () => ({
     meta: [
-      { title: "Jobs and graduate programs — Launchpath" },
+      { title: "Jobs and graduate programs — tier2x" },
       { name: "description", content: "Full-time jobs and new-graduate programs from official company job boards." },
-      { property: "og:title", content: "Jobs and graduate programs — Launchpath" },
+      { property: "og:title", content: "Jobs and graduate programs — tier2x" },
       { property: "og:description", content: "Full-time jobs and new-graduate programs from official company job boards." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

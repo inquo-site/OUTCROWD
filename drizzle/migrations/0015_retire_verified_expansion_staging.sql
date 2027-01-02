@@ -1,0 +1,1 @@
+COMMENT ON TABLE public.verified_expansion_stage IS 'DEPRECATED: verified tier2x opportunity expansion import completed on 2027-01-02; private staging only, not used by the app.';

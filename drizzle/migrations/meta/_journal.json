@@ -99,6 +99,20 @@
       "when": 1798601452963,
       "tag": "0013_verify_career_stage_rules",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1798864435460,
+      "tag": "0014_stage_verified_opportunity_expansion",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1798864564502,
+      "tag": "0015_retire_verified_expansion_staging",
+      "breakpoints": true
     }
   ]
 }

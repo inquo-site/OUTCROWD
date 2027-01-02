@@ -16,7 +16,7 @@ import { displayStatus, formatDate, STAGE_LABELS } from "@/lib/format";
 import { applicationsQuery, savedQuery } from "@/lib/tracker";
 
 export const Route = createFileRoute("/_authenticated/tracker")({
-  head: () => ({ meta: [{ title: "Application tracker — Launchpath" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Application tracker — tier2x" }, { name: "robots", content: "noindex" }] }),
   component: Page,
 });
 

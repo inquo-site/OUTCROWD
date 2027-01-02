@@ -13,7 +13,7 @@ import { useProfile } from "@/hooks/use-account";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/profile")({
-  head: () => ({ meta: [{ title: "Your profile — Launchpath" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Your profile — tier2x" }, { name: "robots", content: "noindex" }] }),
   component: Page,
 });
 

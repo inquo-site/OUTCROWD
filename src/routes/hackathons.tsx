@@ -11,9 +11,9 @@ export const Route = createFileRoute("/hackathons")({
   loader: ({ context, deps }) => context.queryClient.ensureQueryData(opportunitiesQuery(deps.search, SCOPE)),
   head: () => ({
     meta: [
-      { title: "Hackathons and competitions — Launchpath" },
+      { title: "Hackathons and competitions — tier2x" },
       { name: "description", content: "Hackathons and coding competitions confirmed from the organizer's official page." },
-      { property: "og:title", content: "Hackathons and competitions — Launchpath" },
+      { property: "og:title", content: "Hackathons and competitions — tier2x" },
       { property: "og:description", content: "Hackathons and coding competitions confirmed from the organizer's official page." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

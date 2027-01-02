@@ -1,0 +1,1 @@
+CREATE TABLE public.verified_expansion_stage (batch text NOT NULL, company_slug text, source_kind text, source_identifier text, payload jsonb NOT NULL); ALTER TABLE public.verified_expansion_stage ENABLE ROW LEVEL SECURITY;

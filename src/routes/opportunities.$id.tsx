@@ -23,9 +23,9 @@ export const Route = createFileRoute("/opportunities/$id")({
     return item;
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: "Listing — Launchpath" }, { name: "robots", content: "noindex" }] };
-    const owner = loaderData.company?.name ?? loaderData.organizer ?? "Launchpath";
-    const title = `${loaderData.title} at ${owner} — Launchpath`;
+    if (!loaderData) return { meta: [{ title: "Listing — tier2x" }, { name: "robots", content: "noindex" }] };
+    const owner = loaderData.company?.name ?? loaderData.organizer ?? "tier2x";
+    const title = `${loaderData.title} at ${owner} — tier2x`;
     const description = `${TYPE_LABELS[loaderData.type] ?? "Opportunity"} at ${owner}${loaderData.location ? ` in ${loaderData.location}` : ""}. Source and last-verified date included.`;
     return {
       meta: [
